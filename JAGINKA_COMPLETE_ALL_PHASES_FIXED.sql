@@ -561,6 +561,4 @@ USE JAGINKA_COMPLETE_DB;
 SHOW TABLES;
 
 
--- Example: inspect the stationery-to-ERP product link after adding matching records:
--- SELECT p.product_id, p.name, si.Item_ID, si.Item_Name
--- FROM PRODUCT p LEFT JOIN Stationery_Item si ON si.Item_ID = p.legacy_item_id;
+
