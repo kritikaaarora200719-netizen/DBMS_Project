@@ -1,18 +1,8 @@
--- ONE CONNECTED DATABASE FOR ALL FOUR DBMS PHASES
--- MySQL 8.0+ / MySQL Workbench
--- Phase 1 requirements + Phase 2 stationery relational design
--- Phase 3 Jaginka ERP normalized relational design
--- Phase 4 cursors, stored procedures, functions and triggers
--- Run the ENTIRE file from top to bottom in one Workbench query tab.
--- This script uses bridge foreign keys so legacy stationery records can be linked
--- to their corresponding Jaginka ERP master/transaction records.
+
 CREATE DATABASE IF NOT EXISTS JAGINKA_COMPLETE_DB;
 USE JAGINKA_COMPLETE_DB;
 
--- STATIONERY MODULE (Phase 1 requirements + Phase 2 relational design)
--- PHASE 1: Stationery Inventory Management System
--- Requirement-derived starter schema. Phase 1 report is a case study/specification;
--- the detailed relational mapping is supplied in Phase 2.
+
 CREATE TABLE STATIONERY_CATEGORY (
   STATIONERY_CATEGORY_ID INT AUTO_INCREMENT PRIMARY KEY,
   STATIONERY_CATEGORY_Name VARCHAR(100) NOT NULL UNIQUE,
@@ -153,7 +143,6 @@ CREATE TABLE STATIONERY_SUPPLIER_Phone (
 
 
 
--- JAGINKA ERP RELATIONAL TABLES (PHASE 3)
 CREATE TABLE `USER` (
  user_id BIGINT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL,
  email VARCHAR(180) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL,
@@ -562,23 +551,16 @@ BEGIN
 END//
 DELIMITER ;
 
--- Quick checks
+
 SHOW TABLES;
 SELECT fn_sales_line_taxable_amount(10,25.00,5.00) AS Taxable_Amount;
 
 
--- FINAL VERIFICATION
+
 USE JAGINKA_COMPLETE_DB;
 SHOW TABLES;
 
--- Bridge columns that connect the phase designs:
--- USER.legacy_employee_id -> Employee.Employee_ID
--- CUSTOMER.legacy_customer_id -> STATIONERY_CUSTOMER.STATIONERY_CUSTOMER_ID
--- SUPPLIER.legacy_supplier_id -> STATIONERY_SUPPLIER.STATIONERY_SUPPLIER_ID
--- PRODUCT.legacy_item_id -> Stationery_Item.Item_ID
--- SALES_INVOICE.legacy_sale_id -> STATIONERY_SALE.Sale_ID
--- PURCHASE.legacy_stationery_purchase_id -> STATIONERY_PURCHASE.Purchase_ID
---
+
 -- Example: inspect the stationery-to-ERP product link after adding matching records:
 -- SELECT p.product_id, p.name, si.Item_ID, si.Item_Name
 -- FROM PRODUCT p LEFT JOIN Stationery_Item si ON si.Item_ID = p.legacy_item_id;
